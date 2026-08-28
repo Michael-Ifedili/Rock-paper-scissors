@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+</head>
+<body>
+    <script>
+        console.log("Hello, World!");
+
+        // 1. Global Helper Functions
+        function getComputerChoice() {
+            let randonNumber = Math.random();
+            if (randonNumber < 0.33) {
+                return "rock";
+            } else if (randonNumber < 0.66) {
+                return "paper";
+            } else {
+                return "scissors";
+            }
+        }
+
+        function getHumanChoice(){
+    let validChoices = prompt("Please choose rock, paper, or scissors");
+    
+    if (validChoices === null) {
+        return "invalid"; 
+    }
+    
+    return validChoices.toLowerCase();
+}
+
+        // 2. The Main Game Function (Step 6)
+        function playGame() {
+            // Score variables are now inside the local scope of playGame
+            let humanScore = 0;
+            let computerScore = 0;
+
+            // playRound function is now inside the local scope of playGame
+            function playRound(humanChoice, computerChoice) {
+                if (humanChoice === computerChoice) {
+                    console.log(`It's a tie! Both chose ${humanChoice}.`);
+                    return;
+                }
+
+                if (
+                    (humanChoice === "rock" && computerChoice === "scissors") ||
+                    (humanChoice === "paper" && computerChoice === "rock") ||
+                    (humanChoice === "scissors" && computerChoice === "paper")
+                ) {
+                    console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
+                    humanScore++; 
+                } else {
+                    console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
+                    computerScore++; 
+                }
+            }
+
+            // --- ROUND 1 ---
+            console.log("--- Round 1 ---");
+            let humanSelection1 = getHumanChoice();
+            let computerSelection1 = getComputerChoice();
+            playRound(humanSelection1, computerSelection1);
+            console.log(`Score -> Human: ${humanScore} | Computer: ${computerScore}\n`);
+
+            // --- ROUND 2 ---
+            console.log("--- Round 2 ---");
+            let humanSelection2 = getHumanChoice();
+            let computerSelection2 = getComputerChoice();
+            playRound(humanSelection2, computerSelection2);
+            console.log(`Score -> Human: ${humanScore} | Computer: ${computerScore}\n`);
+
+            // --- ROUND 3 ---
+            console.log("--- Round 3 ---");
+            let humanSelection3 = getHumanChoice();
+            let computerSelection3 = getComputerChoice();
+            playRound(humanSelection3, computerSelection3);
+            console.log(`Score -> Human: ${humanScore} | Computer: ${computerScore}\n`);
+
+            // --- ROUND 4 ---
+            console.log("--- Round 4 ---");
+            let humanSelection4 = getHumanChoice();
+            let computerSelection4 = getComputerChoice();
+            playRound(humanSelection4, computerSelection4);
+            console.log(`Score -> Human: ${humanScore} | Computer: ${computerScore}\n`);
+
+            // --- ROUND 5 ---
+            console.log("--- Round 5 ---");
+            let humanSelection5 = getHumanChoice();
+            let computerSelection5 = getComputerChoice();
+            playRound(humanSelection5, computerSelection5);
+            console.log(`Score -> Human: ${humanScore} | Computer: ${computerScore}\n`);
+
+            // --- FINAL GAME WINNER ---
+            console.log("=== FINAL RESULTS ===");
+            if (humanScore > computerScore) {
+                console.log(`Congratulations! You won the game! Final Score: ${humanScore} to ${computerScore}`);
+            } else if (computerScore > humanScore) {
+                console.log(`Game Over! The computer won the game. Final Score: ${computerScore} to ${humanScore}`);
+            } else {
+                console.log(`The entire game ended in a tie! Final Score: ${humanScore} to ${computerScore}`);
+            }
+        }
+
+        // 3. Execution: Call the function to start the game!
+        playGame();
+    </script>
+</body>
+</html>
